@@ -1,9 +1,10 @@
 # Conventions — Code Style, Patterns, Idioms, What to Avoid
 
-The codebase is compact and pragmatic: small Python modules with raw SQL, and a React SPA centered on
-`App.tsx` with a global stylesheet. Follow the existing idioms rather than introducing new frameworks.
+> Scope: code under `ms/`; paths relative to the project root. The codebase is compact and pragmatic:
+> small Python modules with raw SQL, and a React SPA centered on `App.tsx` with a global stylesheet.
+> Follow the existing idioms rather than introducing new frameworks.
 
-## 1. Backend (Python / Flask)
+## 1. Backend (Python / Flask, `ms/backend/`)
 
 - **Blueprint per domain, all named `bp`** with `url_prefix="/api"` (except `records.py` which uses
   `/api/records`). Register in `app.py` tuple `(auth_bp, login_bp, records_bp, share_bp, report_bp)`.
@@ -22,12 +23,12 @@ The codebase is compact and pragmatic: small Python modules with raw SQL, and a 
   `with db() as c: c.execute(...)`. Keep `?` placeholders — the PG adapter rewrites them to `:pN`.
   Never interpolate user input into SQL (the only f-strings in SQL are fixed identifiers in `db.init()`).
 - **Uniqueness / integrity errors:** caught by string match on the exception
-  (`"unique" in str(exc).lower() or "integrity" in ...`) → 400 with an Indonesian message (`auth.py:131-134,229-232`).
+  (`"unique" in str(exc).lower() or "integrity" in ...`) → 400 with an Indonesian message.
 - **JSON columns:** `records.data` and `shares.data` are `json.dumps(...)` text; read with `json.loads(row["data"])`.
 - **Time:** `datetime.now(timezone.utc)`; store `.isoformat()`; compare parsed values with UTC-aware datetimes.
 - **Secrets / config:** read via `os.environ.get(...)` at import time (e.g. `JWT_SECRET`, `DATABASE_URL`,
-  `OTP_DEV_ECHO == "1"`); `.env` loaded once in `app.py` from `backend/.env` via `python-dotenv`.
-  Document new variables in `backend/.env.example`.
+  `OTP_DEV_ECHO == "1"`); `.env` loaded once in `app.py` from `ms/backend/.env` via `python-dotenv`.
+  Document new variables in `ms/backend/.env.example`.
 - **Comments & messages:** Indonesian, concise; docstrings in Indonesian where present (`db.py`, `login_methods.py`,
   `utils.py`, `ml.py`).
 - **Module constants:** `UPPER_SNAKE_CASE` at top of module (`RULES`, `VARIABLES`, `THRESHOLDS`, `OTP_TTL`, `REPS`).
@@ -46,7 +47,7 @@ The codebase is compact and pragmatic: small Python modules with raw SQL, and a 
 - Don't rely on `with db() as c:` to close SQLite connections (it commits/rolls back only).
 - Don't add hardcoded hosts/ports in new modules unless unavoidable; existing smell: `LogregPanel.tsx` API URL.
 
-## 2. Frontend (React + TypeScript)
+## 2. Frontend (React + TypeScript, `ms/frontend/`)
 
 - **Components:** function components with hooks only. Default export for standalone files
   (`ChartCanvas`, `RecordPanel`, `Login`, `PrintReport`, `ProfileCarousel`, `ProfileMenu`, `LogregPanel`);
@@ -88,7 +89,7 @@ The codebase is compact and pragmatic: small Python modules with raw SQL, and a 
 - Don't introduce a router, global state library, or CSS framework for a small change; the app is
   deliberately a single `App.tsx` state machine with a `Tab` union.
 - Don't add `any` or another `@ts-nocheck`; don't remove existing type annotations.
-- Don't forget to add new tabs to **all four** places in `App.tsx`: `Tab` union (line 20), `dashboardCards`
+- Don't forget to add new tabs to **all four** places in `App.tsx`: `Tab` union, `dashboardCards`
   per role, `wheelItems`, and the render block; plus role gating if needed.
 - Don't expect `npm run lint` / `npm test` — they don't exist. Only `npm run build` verifies anything.
 - Don't assume `/images/card-*.jpg` exist (only `README.txt` is in `public/images`); `gallery.ts`/`ImageDeck.tsx`
@@ -105,7 +106,7 @@ The codebase is compact and pragmatic: small Python modules with raw SQL, and a 
   "Anda tidak punya akses"); keep error text Indonesian for consistency.
 - **Dates:** profile `birth` validated as `YYYY-MM-DD`; `<input type="date">` in forms; display via
   `toLocaleDateString("id-ID" | "en-GB")`.
-- **Testing/verification before finishing a change:** run `npm run build` in `frontend/` (type check + bundle)
-  and manually start `python app.py` from `backend/` to smoke-test API/UI (there is no automated test suite).
-- **Changelog habit:** `backend/CHANGES.md` records backend behavior changes in Indonesian bullets — update it
+- **Testing/verification before finishing a change:** run `npm run build` in `ms/frontend/` (type check + bundle)
+  and manually start `python app.py` from `ms/backend/` to smoke-test API/UI (there is no automated test suite).
+- **Changelog habit:** `ms/backend/CHANGES.md` records backend behavior changes in Indonesian bullets — update it
   for notable backend/ML changes.

@@ -1,11 +1,13 @@
 # Testing — Current State & Manual Verification Guide
 
+> Scope: code under `ms/`; paths relative to the project root.
+
 ## 1. Automated testing: none exists
 
-- **No test framework** is declared or installed on either side: no pytest/unittest files in `backend/`,
-  no vitest/jest/playwright/cypress in `frontend/package.json`, no `tests/` directory anywhere.
+- **No test framework** is declared or installed on either side: no pytest/unittest files in `ms/backend/`,
+  no vitest/jest/playwright/cypress in `ms/frontend/package.json`, no `tests/` directory anywhere.
 - **No test files** (`*.test.*`, `*.spec.*`, `test_*.py`) exist in the repo.
-- **No test scripts:** `frontend/package.json` scripts are only `dev` (`vite`) and `build`
+- **No test scripts:** `ms/frontend/package.json` scripts are only `dev` (`vite`) and `build`
   (`tsc --noEmit && vite build`). There is no `lint`, `test`, or `e2e` script.
 - **No CI** (`.github/workflows` absent), no coverage config, no pre-commit hooks, no Docker/Compose test setup.
 - **What does act as a check:** TypeScript type checking via `npm run build` (`tsc --noEmit`) — the only
@@ -18,24 +20,24 @@
 ### Backend (Flask, port 5001)
 
 ```bash
-cd backend
+cd ms/backend
 python3 -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                          # http://localhost:5001
 ```
 
-- First run creates `backend/scouting_v3.db` and seeds `admin` / `admin123` (`ADMIN_PASSWORD` overrides the
+- First run creates `ms/backend/scouting_v3.db` and seeds `admin` / `admin123` (`ADMIN_PASSWORD` overrides the
   password; `DEFAULT_USER_PASSWORD` is used when an admin adds users without a password).
-- `backend/.env` is optional; copy from `.env.example`. Without it: SQLite, default weak JWT secret, OTP and
+- `ms/backend/.env` is optional; copy from `.env.example`. Without it: SQLite, default weak JWT secret, OTP and
   reset tokens printed to stdout, social login returns 501.
-- **Prerequisite for the browser UI:** `frontend/dist` must exist. `app.py` serves it statically and
+- **Prerequisite for the browser UI:** `ms/frontend/dist` must exist. `app.py` serves it statically and
   `GET /` calls `app.send_static_file("index.html")`; the folder is gitignored and absent after clone, so
-  `/` fails until `npm run build` has been run in `frontend/` (despite README saying the build is included).
+  `/` fails until `npm run build` has been run in `ms/frontend/` (despite README saying the build is included).
 
 ### Frontend (Vite dev server)
 
 ```bash
-cd frontend
+cd ms/frontend
 npm install
 npm run dev            # proxy /api -> http://localhost:5001 (vite.config.ts)
 # or
@@ -45,12 +47,12 @@ npm run build          # tsc --noEmit && vite build -> dist/ served by Flask
 ### Logreg panel (FastAPI, port 8000) — separate terminal
 
 ```bash
-cd backend
+cd ms/backend
 uvicorn logreg:app --port 8000
 ```
 
 Frontend `LogregPanel.tsx` calls `http://127.0.0.1:8000/train` and `/predict` directly (CORS `*`). The CSV
-`backend/data_atlet.csv` has 160 synthetic rows; `/train` requires ≥2 classes and ≥2 samples per class.
+`ms/backend/data_atlet.csv` has 160 synthetic rows; `/train` requires ≥2 classes and ≥2 samples per class.
 
 ## 3. Manual smoke-test checklist
 
@@ -99,9 +101,9 @@ Frontend `LogregPanel.tsx` calls `http://127.0.0.1:8000/train` and `/predict` di
 
 ## 4. Test fixtures / data already in the repo
 
-- `backend/data_atlet.csv` — 160 synthetic labelled athletes (features: speed, agility, power, endurance,
+- `ms/backend/data_atlet.csv` — 160 synthetic labelled athletes (features: speed, agility, power, endurance,
   serve_accuracy, return_accuracy; target `status` ∈ 4 levels). Used only by `logreg.py`.
-- `frontend/src/App.tsx` `demo()` — deterministic LCG generator (seed 11) producing 12 athletes from
+- `ms/frontend/src/App.tsx` `demo()` — deterministic LCG generator (seed 11) producing 12 athletes from
   `VARIABLES` ranges with names, sex, full name, birth date, club.
 - No backend DB fixture/seed besides the `admin` account.
 
@@ -110,7 +112,7 @@ Frontend `LogregPanel.tsx` calls `http://127.0.0.1:8000/train` and `/predict` di
 - No unit tests for scoring math (`ml.py`) — changes to thresholds/norms are unverified except by reading output.
 - SQLite (default dev) behaves differently from PostgreSQL (email uniqueness, datetime column types,
   connection closing) — bugs can hide in the PG path and vice versa.
-- Frontend logic buried in `App.tsx` (467 lines) and WebGL components is hard to test without a browser;
+- Frontend logic buried in `App.tsx` (~441 lines) and WebGL components is hard to test without a browser;
   the full "add athlete → analyze → share → print" path needs end-to-end testing.
 - Browser-only features (print layout, `prefers-reduced-motion`, WebGL fallbacks, Google/Facebook SDKs,
   clipboard share) cannot be covered by the current setup at all.
