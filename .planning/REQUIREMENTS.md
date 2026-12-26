@@ -95,44 +95,44 @@ Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| HOME-01 | TBD | Pending |
-| HOME-02 | TBD | Pending |
-| HOME-03 | TBD | Pending |
-| HOME-04 | TBD | Pending |
-| HOME-05 | TBD | Pending |
-| HOME-06 | TBD | Pending |
-| HOME-07 | TBD | Pending |
-| HOME-08 | TBD | Pending |
-| HOME-09 | TBD | Pending |
-| HOME-10 | TBD | Pending |
-| HOME-11 | TBD | Pending |
-| HOME-12 | TBD | Pending |
-| HOME-13 | TBD | Pending |
-| ML-01 | TBD | Pending |
-| ML-02 | TBD | Pending |
-| ML-03 | TBD | Pending |
-| ML-04 | TBD | Pending |
-| ML-05 | TBD | Pending |
-| ML-06 | TBD | Pending |
-| NORM-01 | TBD | Pending |
-| NORM-02 | TBD | Pending |
-| NORM-03 | TBD | Pending |
-| NORM-04 | TBD | Pending |
-| NORM-05 | TBD | Pending |
-| FIX-01 | TBD | Pending |
-| UI-01 | TBD | Pending |
-| UI-02 | TBD | Pending |
-| UI-03 | TBD | Pending |
-| QA-01 | TBD | Pending |
-| QA-02 | TBD | Pending |
-| QA-03 | TBD | Pending |
-| QA-04 | TBD | Pending |
+| HOME-01 | Phase 3 | Pending |
+| HOME-02 | Phase 3 | Pending |
+| HOME-03 | Phase 3 | Pending |
+| HOME-04 | Phase 3 | Pending |
+| HOME-05 | Phase 3 | Pending |
+| HOME-06 | Phase 3 | Pending |
+| HOME-07 | Phase 3 | Pending |
+| HOME-08 | Phase 3 | Pending |
+| HOME-09 | Phase 3 | Pending |
+| HOME-10 | Phase 3 | Pending |
+| HOME-11 | Phase 3 | Pending |
+| HOME-12 | Phase 3 | Pending |
+| HOME-13 | Phase 3 | Pending |
+| ML-01 | Phase 2 | Pending |
+| ML-02 | Phase 2 | Pending |
+| ML-03 | Phase 2 | Pending |
+| ML-04 | Phase 2 | Pending |
+| ML-05 | Phase 2 | Pending |
+| ML-06 | Phase 2 | Pending |
+| NORM-01 | Phase 1 | Pending |
+| NORM-02 | Phase 1 | Pending |
+| NORM-03 | Phase 1 | Pending |
+| NORM-04 | Phase 1 | Pending |
+| NORM-05 | Phase 1 | Pending |
+| FIX-01 | Phase 1 | Pending |
+| UI-01 | Phase 4 | Pending |
+| UI-02 | Phase 4 | Pending |
+| UI-03 | Phase 4 | Pending |
+| QA-01 | Phase 1 | Pending |
+| QA-02 | Phase 4 | Pending |
+| QA-03 | Phase 2 | Pending |
+| QA-04 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 32 total
-- Mapped to phases: 0
-- Unmapped: 32 (to be mapped in Step 7)
+- Mapped to phases: 32
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-26*
-*Last updated: 2026-12-26 after initial definition*
+*Last updated: 2026-12-26 after roadmap mapping*
