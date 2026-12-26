@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Laporan MODSPORT</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: DejaVu Sans, sans-serif; color: #17212b; }
+    h1 { color: #14532d; }
+    .meta { color: #64748b; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #ecfdf5; }
+  </style>
+</head>
+<body>
+  <h1>Laporan Scouting Badminton</h1>
+  <p class="meta">Nama user: {{ nama_user or '-' }}</p>
+  <p>Skor ML: <strong>{{ skor_ml or '-' }}</strong></p>
+  <p>Kesimpulan: {{ kesimpulan or '-' }}</p>
+  <table>
+    <thead><tr><th>Atlet</th><th>Skor</th><th>Performa</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for athlete in athletes or [] %}
+      <tr>
+        <td>{{ athlete.name }}</td><td>{{ athlete.score }}</td><td>{{ athlete.prediction }}</td>
+        <td>{{ 'Direkomendasikan' if athlete.recommended else 'Tidak direkomendasikan' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

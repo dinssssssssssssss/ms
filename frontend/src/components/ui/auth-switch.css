@@ -1,0 +1,83 @@
+/* Form login geser (white clean). Semua selector diberi awalan .as- agar tidak bentrok dengan CSS aplikasi. */
+.as-wrap { position: relative; width: min(100%, 900px); }
+.as-wrap, .as-wrap * { box-sizing: border-box; }
+.as-container {
+  position: relative; width: 100%; height: 570px; background: #ffffff; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(20, 60, 45, 0.25); color: #17241d; font-family: "Inter", system-ui, sans-serif;
+}
+.as-close {
+  position: absolute; z-index: 20; top: 14px; right: 16px; width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: rgba(23, 36, 29, 0.06); color: #17241d; cursor: pointer; display: grid; place-items: center;
+}
+.as-close:hover { background: rgba(23, 36, 29, 0.12); }
+.as-forms { position: absolute; inset: 0; }
+.as-pane {
+  position: absolute; top: 50%; left: 75%; width: 50%; transform: translate(-50%, -50%);
+  transition: 1s 0.7s ease-in-out; display: grid; grid-template-columns: 1fr; z-index: 5;
+}
+.as-form {
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px;
+  padding: 0 3.2rem; transition: all 0.2s 0.7s; grid-column: 1 / 2; grid-row: 1 / 2;
+}
+.as-form.otp { opacity: 0; z-index: 1; pointer-events: none; }
+.as-form.pass { z-index: 2; }
+.as-title { font-size: 1.9rem; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+.as-sub { margin: 0 0 6px; color: #5a6b62; font-size: 0.88rem; text-align: center; }
+.as-field {
+  width: 100%; max-width: 360px; height: 52px; margin: 7px 0; border-radius: 52px; background: #f0f4f2;
+  display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #5a6b62; transition: 0.3s;
+}
+.as-field:focus-within { background: #e7efeb; box-shadow: 0 0 0 2px #1c7a58; }
+.as-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; color: #17241d; }
+.as-field input::placeholder { color: #9aaaa1; font-weight: 400; }
+.as-error { margin: 2px 0 0; font-size: 0.82rem; color: #c2410c; text-align: center; max-width: 360px; }
+.as-info { margin: 2px 0 0; font-size: 0.82rem; color: #1c7a58; text-align: center; max-width: 360px; }
+.as-link { border: 0; background: none; color: #1c7a58; font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; margin-top: 4px; }
+.as-link:hover { text-decoration: underline; }
+.as-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: #5a6b62; font: inherit; font-size: 0.85rem; cursor: pointer; margin-bottom: 4px; }
+.as-cta { margin: 8px 0 2px; }
+.as-social-text { padding: 0.5rem 0 0.2rem; font-size: 0.88rem; color: #5a6b62; }
+.as-social { display: flex; justify-content: center; gap: 14px; }
+.as-social button {
+  height: 44px; width: 44px; display: flex; justify-content: center; align-items: center; border: 1px solid #dde6e1; border-radius: 50%;
+  background: #ffffff; color: #17241d; cursor: pointer; transition: 0.3s;
+}
+.as-social button:hover { border-color: #1c7a58; transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+
+/* Panel geser (putih lembut, bukan ungu) */
+.as-panels { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+.as-panel { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-around; text-align: center; z-index: 6; }
+.as-panel.left { pointer-events: all; padding: 3rem 17% 2rem 12%; }
+.as-panel.right { pointer-events: none; padding: 3rem 12% 2rem 17%; }
+.as-panel .as-content { color: #17241d; transition: transform 0.9s ease-in-out; transition-delay: 0.6s; }
+.as-panel h3 { font-weight: 700; line-height: 1.1; font-size: 1.5rem; margin: 0 0 10px; }
+.as-panel p { font-size: 0.95rem; padding: 0.7rem 0; margin: 0; color: #3f5148; }
+.as-ghost {
+  width: 170px; height: 42px; border-radius: 42px; border: 2px solid #1c7a58; background: none; color: #1c7a58;
+  font: inherit; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: 0.3s;
+}
+.as-ghost:hover { background: rgba(28, 122, 88, 0.1); transform: translateY(-2px); }
+.as-panel.right .as-content { transform: translateX(800px); }
+.as-container::before {
+  content: ""; position: absolute; height: 2000px; width: 2000px; top: -10%; right: 48%; transform: translateY(-50%);
+  background: linear-gradient(-45deg, #e4f3ea 0%, #cfe9dc 100%); transition: 1.8s ease-in-out; border-radius: 50%; z-index: 6;
+}
+.as-container.otp-mode::before { transform: translate(100%, -50%); right: 52%; }
+.as-container.otp-mode .as-panel.left .as-content { transform: translateX(-800px); }
+.as-container.otp-mode .as-pane { left: 25%; }
+.as-container.otp-mode .as-form.otp { opacity: 1; z-index: 2; pointer-events: auto; }
+.as-container.otp-mode .as-form.pass { opacity: 0; z-index: 1; pointer-events: none; }
+.as-container.otp-mode .as-panel.right .as-content { transform: translateX(0); }
+.as-container.otp-mode .as-panel.left { pointer-events: none; }
+.as-container.otp-mode .as-panel.right { pointer-events: all; }
+.as-mobile-switch { display: none; }
+
+@media (max-width: 870px) {
+  .as-container { height: auto; min-height: 560px; padding: 56px 0 28px; }
+  .as-container::before, .as-panels { display: none; }
+  .as-pane, .as-container.otp-mode .as-pane { position: relative; top: auto; left: auto; transform: none; width: 100%; }
+  .as-form { padding: 0 1.5rem; }
+  .as-form.otp, .as-container.otp-mode .as-form.pass { display: none; }
+  .as-container.otp-mode .as-form.otp { display: flex; }
+  .as-mobile-switch { display: inline-block; margin-top: 10px; }
+}
